@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --color-background: oklch(0.08 0.02 150);
+  --color-foreground: oklch(0.95 0.02 150);
+  --color-primary: oklch(0.7 0.25 155);
+  --color-secondary: oklch(0.55 0.2 280);
+  --color-accent: oklch(0.65 0.22 200);
+  --color-border: oklch(0.2 0.03 150);
+  --color-card: oklch(0.1 0.03 150);
+  --color-win: oklch(0.7 0.22 155);
+  --color-lose: oklch(0.65 0.22 25);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen selection:bg-primary/30;
+  }
+}
+
+.glass {
+  @apply bg-white/3 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl;
+}
+
+.terminal-glass {
+  @apply bg-black/80 backdrop-blur-md border border-white/5 rounded-xl overflow-hidden;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; filter: blur(10px); }
+  50% { opacity: 0.8; filter: blur(20px); }
+}
+
+.glow-bg {
+  @apply absolute -z-10 pointer-events-none opacity-20;
+  background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+  animation: pulse-glow 8s infinite alternate;
+}
+
+.glow-bg-secondary {
+  @apply absolute -z-10 pointer-events-none opacity-15;
+  background: radial-gradient(circle, var(--color-secondary) 0%, transparent 70%);
+  animation: pulse-glow 10s infinite alternate-reverse;
+}
